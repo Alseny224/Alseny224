@@ -1,16 +1,32 @@
-## Hi there 👋
+# 👋 Hey, moi c’est Alseny  
 
-<!--
-**Alseny224/Alseny224** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+🎓 Étudiant en cybersécurité  
+🛡️ Pentesting | Reverse Engineering | CTF player  
+🌍 Portfolio : https://a-venir.com  
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 🧠 Skills
+- 🔍 OSINT
+- 💣 Web Exploitation
+- 🐧 Linux
+- 🐍 Python
+- 🛠️ Burp Suite / Nmap / Metasploit
+
+---
+
+## 🚀 Projets cools
+- 🔐 Mini scanner de vulnérabilités
+- 🧬 Reverse d’un crackme
+- 🎯 Writeups CTF
+
+---
+
+## 📊 Stats GitHub
+
+![Stats](https://github-readme-stats.vercel.app/api?username=TONUSERNAME&show_icons=true&theme=tokyonight)
+
+![Python](https://img.shields.io/badge/Python-3.11-yellow)
+![Linux](https://img.shields.io/badge/Linux-Arch-black)
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visiter-blue?style=for-the-badge)](https://tonportfolio.com)
