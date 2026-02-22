@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alseny DIALLO — Pentester & Étudiant en Licence Informatique. Spécialisé en sécurité offensive, tests d'intrusion et cybersécurité." />
+  <meta property="og:title" content="Alseny DIALLO — Pentester" />
+  <meta property="og:description" content="Portfolio professionnel — Sécurité offensive, tests d'intrusion, cybersécurité." />
+  <meta property="og:type" content="website" />
+  <title>Alseny DIALLO — Pentester</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent:       #2563EB;
+      --accent-light: #EFF6FF;
+      --text-main:    #111827;
+      --text-sec:     #6B7280;
+      --bg:           #FFFFFF;
+      --bg-alt:       #F3F4F6;
+      --border:       #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text-main); background: var(--bg); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'DM Serif Display', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Progress */
+    #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 9999; transition: width .1s linear; }
+
+    /* Navbar */
+    #navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.93); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+    #navbar.scrolled { border-color: var(--border); box-shadow: 0 1px 18px rgba(17,24,39,.07); }
+
+    /* Cursor */
+    .cursor { display: inline-block; width: 3px; height: .95em; background: var(--accent); margin-left: 3px; vertical-align: middle; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+
+    /* Skill bar */
+    .skill-bar-fill { height: 4px; background: var(--accent); border-radius: 9999px; width: 0%; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+
+    /* Project card */
+    .project-card { transition: transform .3s ease, box-shadow .3s ease; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(37,99,235,.09); }
+
+    /* Section title */
+    .section-title::after { content: ''; display: block; width: 48px; height: 3px; background: var(--accent); margin-top: 10px; border-radius: 2px; }
+    .section-title.center::after { margin-left: auto; margin-right: auto; }
+
+    /* Tags */
+    .tag { display: inline-block; padding: 3px 10px; background: var(--accent-light); color: var(--accent); border-radius: 9999px; font-size: .72rem; font-weight: 500; }
+    .tag-sec { display: inline-block; padding: 3px 10px; background: #F3F4F6; color: #6B7280; border-radius: 9999px; font-size: .72rem; font-weight: 500; }
+
+    /* Timeline */
+    .timeline-item::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-dot { position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--accent); z-index: 1; }
+
+    /* Form */
+    .form-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text-main); background: var(--bg); transition: border-color .2s, box-shadow .2s; outline: none; }
+    .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+    .form-input.error { border-color: #EF4444; }
+    .error-msg { color: #EF4444; font-size: .75rem; margin-top: 4px; display: none; }
+
+    /* Hamburger */
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-main); margin: 5px 0; transition: transform .3s, opacity .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Dark mode */
+    body.dark { background: #0F172A; color: #F1F5F9; --bg: #0F172A; --bg-alt: #1E293B; --text-main: #F1F5F9; --text-sec: #94A3B8; --border: #334155; --accent-light: #1e3a5f; }
+    body.dark #navbar { background: rgba(15,23,42,.93); }
+    body.dark .form-input { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.dark .code-snippet { background: #0F172A !important; border-color: #334155; }
+    body.dark .timeline-dot { background: #0F172A; }
+    body.dark .cert-badge { background: #1E293B; border-color: #334155; }
+    body.dark .bg-white { background: #1E293B !important; }
+
+    /* Mobile menu */
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* Pulse */
+    @keyframes pulse-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+    .pulse-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #22C55E; animation: pulse-ring 1.8s ease-out infinite; }
+
+    /* Code snippet */
+    .code-snippet { font-family: 'JetBrains Mono', monospace; font-size: .72rem; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; line-height: 1.8; }
+
+    /* Cert badge */
+    .cert-badge { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg); transition: border-color .2s, transform .2s; }
+    .cert-badge:hover { border-color: var(--accent); transform: translateX(3px); }
+
+    /* Tool card */
+    .tool-card { border-radius: 16px; border: 1.5px solid var(--border); background: var(--bg-alt); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; transition: border-color .2s, transform .2s; cursor: default; }
+    .tool-card:hover { border-color: #93C5FD; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#hero" style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--text-main)">AD<span style="color:var(--accent)">.</span></a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium" style="color:var(--text-sec)">
+      <li><a href="#about"      class="hover:text-blue-600 transition-colors">À propos</a></li>
+      <li><a href="#skills"     class="hover:text-blue-600 transition-colors">Compétences</a></li>
+      <li><a href="#projects"   class="hover:text-blue-600 transition-colors">Projets</a></li>
+      <li><a href="#experience" class="hover:text-blue-600 transition-colors">Parcours</a></li>
+      <li><a href="#contact"    class="hover:text-blue-600 transition-colors">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <button id="dark-toggle" aria-label="Dark mode" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors" style="color:var(--text-sec)">
+        <svg id="icon-moon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg id="icon-sun"  class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </button>
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium text-white hover:opacity-90 transition-opacity" style="background:var(--accent)">Me contacter</a>
+      <button id="hamburger" class="hamburger md:hidden p-1" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <div id="mobile-menu">
+    <ul class="px-6 pb-5 flex flex-col gap-4 text-sm font-medium" style="color:var(--text-sec)">
+      <li><a href="#about"      class="block hover:text-blue-600 mobile-link">À propos</a></li>
+      <li><a href="#skills"     class="block hover:text-blue-600 mobile-link">Compétences</a></li>
+      <li><a href="#projects"   class="block hover:text-blue-600 mobile-link">Projets</a></li>
+      <li><a href="#experience" class="block hover:text-blue-600 mobile-link">Parcours</a></li>
+      <li><a href="#contact"    class="block hover:text-blue-600 mobile-link">Contact</a></li>
+      <li><a href="#contact" class="inline-flex w-fit px-5 py-2 rounded-full text-white text-sm font-medium mobile-link" style="background:var(--accent)">Me contacter</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="min-h-screen flex items-center relative" style="background:var(--bg)">
+  <div class="absolute inset-0 pointer-events-none" style="background-image:radial-gradient(circle at 70% 30%, rgba(37,99,235,.05) 0%, transparent 60%)"></div>
+
+  <div class="max-w-6xl mx-auto px-6 py-24 w-full grid md:grid-cols-2 gap-16 items-center">
+    <!-- Left -->
+    <div class="reveal">
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="tag">🔓 Disponible — Freelance &amp; Stage</span>
+        <span class="mono text-xs px-3 py-1 rounded-full" style="background:#F0FDF4;color:#16A34A;border:1px solid #BBF7D0">~/pentest</span>
+      </div>
+
+      <h1 class="text-5xl md:text-6xl leading-tight mb-6" style="color:var(--text-main)">
+        Sécuriser le web,<br/>
+        <span style="color:var(--accent)" id="typewriter">une faille à la fois</span><span class="cursor"></span>
+      </h1>
+
+      <p class="text-lg mb-2 leading-relaxed" style="color:var(--text-sec);max-width:460px">
+        <strong style="color:var(--text-main)">Alseny DIALLO</strong> — Pentester &amp; étudiant en Licence Informatique.
+      </p>
+      <p class="text-base mb-8 leading-relaxed" style="color:var(--text-sec);max-width:460px">
+        Je teste, j'analyse et je renforce la sécurité des systèmes. Tests d'intrusion web &amp; réseau, CTF, et développement d'outils offensifs.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-white hover:opacity-90 transition-opacity" style="background:var(--accent)">
+          Voir mes projets
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/assets/cv-alseny-diallo.pdf" download class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium border-2 transition-colors hover:bg-gray-50" style="border-color:var(--border);color:var(--text-main)">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0121 9.414V19a2 2 0 01-2 2z"/></svg>
+          Télécharger CV
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4 mt-10">
+        <span class="text-sm" style="color:var(--text-sec)">Retrouvez-moi sur</span>
+        <div class="flex gap-3">
+          <a href="https://github.com/Alseny224" aria-label="GitHub" class="w-9 h-9 rounded-full flex items-center justify-center border hover:border-blue-500 hover:text-blue-500 transition-colors" style="border-color:var(--border);color:var(--text-sec)">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.3 24 17.799 24 12.5c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full flex items-center justify-center border hover:border-blue-500 hover:text-blue-500 transition-colors" style="border-color:var(--border);color:var(--text-sec)">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="#" aria-label="HackTheBox" class="w-9 h-9 rounded-full flex items-center justify-center border hover:border-blue-500 hover:text-blue-500 transition-colors text-xs font-bold mono" style="border-color:var(--border);color:var(--text-sec)">HTB</a>
+          <a href="#" aria-label="TryHackMe" class="w-9 h-9 rounded-full flex items-center justify-center border hover:border-blue-500 hover:text-blue-500 transition-colors text-xs font-bold mono" style="border-color:var(--border);color:var(--text-sec)">THM</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right — Avatar -->
+    <div class="reveal reveal-d2 flex justify-center md:justify-end">
+      <div class="relative">
+        <div class="absolute -inset-8 rounded-full opacity-10" style="background:var(--accent);filter:blur(50px)"></div>
+        <div class="relative w-72 h-72 md:w-80 md:h-80 rounded-3xl overflow-hidden border-4 border-white shadow-2xl" style="background:var(--bg-alt)">
+          <div class="w-full h-full flex flex-col items-center justify-center gap-3" style="color:var(--text-sec)">
+           <img src="ad.png" alt="Alseny DIALLO" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl px-4 py-3 shadow-lg border" style="border-color:var(--border)">
+          <div class="flex items-center gap-2">
+            <span class="relative flex w-2.5 h-2.5"><span class="pulse-ring"></span><span class="w-2.5 h-2.5 rounded-full bg-green-400"></span></span>
+            <span class="text-sm font-medium" style="color:var(--text-main)">Disponible</span>
+          </div>
+        </div>
+        <div class="absolute -top-5 -right-5 bg-white rounded-2xl px-4 py-3 shadow-lg border mono text-xs" style="border-color:var(--border);color:var(--text-sec)">
+          <span style="color:#16A34A">✓</span> Pentest web
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-xs" style="color:var(--text-sec)">
+    <span>Défiler</span>
+    <svg class="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </a>
+</section>
+
+<!-- À PROPOS -->
+<section id="about" class="py-24" style="background:var(--bg-alt)">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal grid grid-cols-2 gap-5">
+      <div class="bg-white rounded-2xl p-6 border" style="border-color:var(--border)">
+        <div class="text-4xl font-bold mb-1" style="font-family:'DM Serif Display',serif;color:var(--accent)">CTF</div>
+        <p class="text-sm" style="color:var(--text-sec)">Compétiteur actif</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border" style="border-color:var(--border)">
+        <div class="text-4xl font-bold mb-1" style="font-family:'DM Serif Display',serif;color:var(--accent)">3+</div>
+        <p class="text-sm" style="color:var(--text-sec)">Domaines de sécu</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border col-span-2" style="border-color:var(--border)">
+        <div class="code-snippet">
+          <span style="color:#6B7280"># whoami</span><br/>
+          <span style="color:var(--accent)">alseny</span>@<span style="color:#16A34A">pentest</span> ~ <span style="color:#6B7280">— Pentester · L3 Info</span><br/>
+          <span style="color:#6B7280"># Localisation : Conakry, Guinée 🇬🇳</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border col-span-2" style="border-color:var(--border)">
+        <p class="text-xs font-medium mb-3" style="color:var(--text-sec)">Intérêts</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag">Sécurité Offensive</span>
+          <span class="tag">CTF</span>
+          <span class="tag">Web Hacking</span>
+          <span class="tag">Réseau</span>
+          <span class="tag-sec">Open Source</span>
+          <span class="tag-sec">Dev Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-d2">
+      <h2 class="section-title text-3xl md:text-4xl mb-6">À propos<br/>d'Alseny</h2>
+      <p class="mb-4 leading-relaxed" style="color:var(--text-sec)">
+        Étudiant en <strong style="color:var(--text-main)">Licence Informatique</strong> et passionné de cybersécurité, je me spécialise dans la sécurité offensive et les tests d'intrusion. Mon objectif : identifier les vulnérabilités avant les attaquants.
+      </p>
+      <p class="mb-4 leading-relaxed" style="color:var(--text-sec)">
+        Je pratique régulièrement les <strong style="color:var(--text-main)">CTF (Capture The Flag)</strong> sur des plateformes comme HackTheBox et TryHackMe pour affiner mes compétences en pentest web, réseau et exploitation système.
+      </p>
+      <p class="mb-6 leading-relaxed" style="color:var(--text-sec)">
+        Parallèlement, je développe des outils offensifs en Python pour automatiser les phases de reconnaissance et d'exploitation dans un cadre éthique et légal.
+      </p>
+      <a href="#contact" class="inline-flex items-center gap-2 font-medium text-sm hover:gap-3 transition-all" style="color:var(--accent)">
+        Discutons de votre sécurité
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="skills" class="py-24" style="background:var(--bg)">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="section-title center text-3xl md:text-4xl">Compétences</h2>
+      <p class="mt-4" style="color:var(--text-sec)">Outils et techniques de cybersécurité que je maîtrise</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="reveal reveal-d1" id="skill-bars">
+        <h3 class="font-semibold mb-6 text-sm uppercase tracking-widest" style="color:var(--text-sec)">Tests d'intrusion</h3>
+        <div class="flex flex-col gap-5">
+          <div class="skill-item" data-level="88">
+            <div class="flex justify-between text-sm mb-2">
+              <div class="flex items-center gap-2"><span>🌐</span><span class="font-medium">Web Application Pentest</span></div>
+              <span style="color:var(--text-sec)">88%</span>
+            </div>
+            <div class="h-1 rounded-full" style="background:var(--border)"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-item" data-level="80">
+            <div class="flex justify-between text-sm mb-2">
+              <div class="flex items-center gap-2"><span>🔌</span><span class="font-medium">Pentest Réseau</span></div>
+              <span style="color:var(--text-sec)">80%</span>
+            </div>
+            <div class="h-1 rounded-full" style="background:var(--border)"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-item" data-level="75">
+            <div class="flex justify-between text-sm mb-2">
+              <div class="flex items-center gap-2"><span>💻</span><span class="font-medium">Exploitation Système (Linux)</span></div>
+              <span style="color:var(--text-sec)">75%</span>
+            </div>
+            <div class="h-1 rounded-full" style="background:var(--border)"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-item" data-level="70">
+            <div class="flex justify-between text-sm mb-2">
+              <div class="flex items-center gap-2"><span>🐍</span><span class="font-medium">Scripting Python / Bash</span></div>
+              <span style="color:var(--text-sec)">70%</span>
+            </div>
+            <div class="h-1 rounded-full" style="background:var(--border)"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-item" data-level="65">
+            <div class="flex justify-between text-sm mb-2">
+              <div class="flex items-center gap-2"><span>🧩</span><span class="font-medium">Reverse Engineering</span></div>
+              <span style="color:var(--text-sec)">65%</span>
+            </div>
+            <div class="h-1 rounded-full" style="background:var(--border)"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <h3 class="font-semibold mb-6 text-sm uppercase tracking-widest" style="color:var(--text-sec)">Outils & Frameworks</h3>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="tool-card"><span class="text-2xl">🛡️</span><span class="text-xs font-medium">Burp Suite</span></div>
+          <div class="tool-card"><span class="text-2xl">💣</span><span class="text-xs font-medium">Metasploit</span></div>
+          <div class="tool-card"><span class="text-2xl">🔍</span><span class="text-xs font-medium">Nmap</span></div>
+          <div class="tool-card"><span class="text-2xl">🐉</span><span class="text-xs font-medium">Kali Linux</span></div>
+          <div class="tool-card"><span class="text-2xl">🕷️</span><span class="text-xs font-medium">OWASP ZAP</span></div>
+          <div class="tool-card"><span class="text-2xl">🌊</span><span class="text-xs font-medium">Wireshark</span></div>
+          <div class="tool-card"><span class="text-2xl">🐍</span><span class="text-xs font-medium">Python</span></div>
+          <div class="tool-card"><span class="text-2xl">📡</span><span class="text-xs font-medium">SQLMap</span></div>
+          <div class="tool-card"><span class="text-2xl">🐙</span><span class="text-xs font-medium">Git / GitHub</span></div>
+        </div>
+        <div class="mt-5 p-4 rounded-2xl border" style="border-color:var(--border);background:var(--bg-alt)">
+          <p class="text-xs font-semibold mb-2 flex items-center gap-1.5"><span>⚠️</span> OWASP Top 10 — Couverture</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag-sec" style="font-size:.68rem;padding:2px 8px;border-radius:6px">A01 Broken Access</span>
+            <span class="tag-sec" style="font-size:.68rem;padding:2px 8px;border-radius:6px">A02 Cryptographic</span>
+            <span class="tag-sec" style="font-size:.68rem;padding:2px 8px;border-radius:6px">A03 Injection</span>
+            <span class="tag-sec" style="font-size:.68rem;padding:2px 8px;border-radius:6px">A07 XSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projects" class="py-24" style="background:var(--bg-alt)">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal">
+      <div>
+        <h2 class="section-title text-3xl md:text-4xl">Projets & CTF</h2>
+        <p class="mt-3 text-sm" style="color:var(--text-sec)">Réalisations en sécurité offensive et développement d'outils</p>
+      </div>
+      <a href="https://github.com" target="_blank" rel="noopener" class="mt-4 md:mt-0 text-sm font-medium inline-flex items-center gap-2 hover:gap-3 transition-all" style="color:var(--accent)">
+        Voir GitHub complet
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Featured -->
+      <div class="project-card lg:col-span-2 bg-white rounded-3xl overflow-hidden border reveal" style="border-color:var(--border)">
+        <div class="h-48 flex items-center justify-center relative overflow-hidden" style="background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%)">
+          <div class="absolute inset-0 flex items-center justify-center" style="opacity:.06">
+            <svg class="w-64 h-64" fill="none" viewBox="0 0 24 24" stroke="#2563EB"><path stroke-linecap="round" stroke-linejoin="round" stroke-width=".3" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <span class="text-6xl z-10">🛡️</span>
+        </div>
+        <div class="p-7">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <span class="tag inline-block mb-2">Outil offensif</span>
+              <h3 class="text-xl font-semibold">Web Vulnerability Scanner</h3>
+            </div>
+            <span class="mono text-xs px-2 py-1 rounded-lg" style="background:var(--bg-alt);color:var(--text-sec)">Python</span>
+          </div>
+          <p class="text-sm leading-relaxed mb-5" style="color:var(--text-sec)">
+            Outil Python de scan automatique de vulnérabilités web (SQLi, XSS, IDOR, open redirects). Génère des rapports détaillés avec niveaux de sévérité CVSS. Utilisé dans le cadre de mes entraînements CTF et pratiques pentest.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="tag">Python</span><span class="tag">Requests</span><span class="tag">BeautifulSoup</span><span class="tag">OWASP</span>
+          </div>
+          <div class="flex items-center gap-5">
+            <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium hover:underline" style="color:var(--accent)">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Demo / Rapport
+            </a>
+            <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium hover:underline" style="color:var(--text-sec)">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.3 24 17.799 24 12.5c0-6.63-5.37-12-12-12z"/></svg>
+              Code source
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTF HackTheBox -->
+      <div class="project-card bg-white rounded-3xl overflow-hidden border reveal" style="border-color:var(--border)">
+        <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA)">
+          <span class="text-5xl">🚩</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="tag">CTF Writeup</span>
+            <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#FFF7ED;color:#EA580C">HackTheBox</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Writeup — Machine [Nom]</h3>
+          <p class="text-sm mb-4 leading-relaxed" style="color:var(--text-sec)">Résolution complète : reconnaissance, exploitation d'une vulnérabilité web, privesc Linux pour obtenir root.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">Nmap</span><span class="tag">SQLi</span><span class="tag">Privesc</span></div>
+          <a href="#" class="text-sm font-medium hover:underline" style="color:var(--accent)">Lire le writeup →</a>
+        </div>
+      </div>
+
+      <!-- Phishing -->
+      <div class="project-card bg-white rounded-3xl overflow-hidden border reveal" style="border-color:var(--border)">
+        <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7)">
+          <span class="text-5xl">🎣</span>
+        </div>
+        <div class="p-6">
+          <span class="tag inline-block mb-2">Outil défensif</span>
+          <h3 class="text-lg font-semibold mb-2">Phishing URL Detector</h3>
+          <p class="text-sm mb-4 leading-relaxed" style="color:var(--text-sec)">Script Python analysant des URLs suspectes via heuristiques et APIs (VirusTotal, URLScan) pour détecter le phishing.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">Python</span><span class="tag">API REST</span></div>
+          <div class="flex gap-3">
+            <a href="#" class="text-sm font-medium hover:underline" style="color:var(--accent)">Demo →</a>
+            <a href="#" class="text-sm font-medium hover:underline" style="color:var(--text-sec)">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTF TryHackMe -->
+      <div class="project-card bg-white rounded-3xl overflow-hidden border reveal" style="border-color:var(--border)">
+        <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#FDF4FF,#F3E8FF)">
+          <span class="text-5xl">🔓</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="tag">CTF Writeup</span>
+            <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#FDF4FF;color:#9333EA">TryHackMe</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Writeup — Room [Nom]</h3>
+          <p class="text-sm mb-4 leading-relaxed" style="color:var(--text-sec)">Exploitation d'une LFI pour obtenir un shell, puis élévation de privilèges via SUID binary.</p>
+          <div class="flex flex-wrap gap-1.5 mb-4"><span class="tag">LFI</span><span class="tag">SUID</span><span class="tag">Shell</span></div>
+          <a href="#" class="text-sm font-medium hover:underline" style="color:var(--accent)">Lire le writeup →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="experience" class="py-24" style="background:var(--bg)">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="section-title center text-3xl md:text-4xl">Parcours</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-16">
+
+      <!-- Formation -->
+      <div class="reveal reveal-d1">
+        <h3 class="font-semibold text-sm mb-8 uppercase tracking-widest flex items-center gap-2" style="color:var(--text-sec)">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm" style="background:var(--accent-light);color:var(--accent)">🎓</span>
+          Formation
+        </h3>
+        <div class="flex flex-col gap-8">
+          <div class="timeline-item relative pl-8">
+            <div class="timeline-dot"></div>
+            <div class="mono text-xs font-medium mb-1" style="color:var(--accent)">En cours</div>
+            <h4 class="font-semibold">Licence Informatique</h4>
+            <p class="text-sm mb-2" style="color:var(--text-sec)">Université · Conakry, Guinée 🇬🇳</p>
+            <p class="text-sm leading-relaxed" style="color:var(--text-sec)">Algorithmique, réseaux, systèmes d'exploitation, bases de données. Spécialisation progressive en cybersécurité.</p>
+          </div>
+          <div class="timeline-item relative pl-8">
+            <div class="timeline-dot"></div>
+            <div class="mono text-xs font-medium mb-1" style="color:var(--accent)">Auto-formation continue</div>
+            <h4 class="font-semibold">Cybersécurité Offensive</h4>
+            <p class="text-sm mb-2" style="color:var(--text-sec)">TryHackMe · HackTheBox · PortSwigger Web Academy</p>
+            <p class="text-sm leading-relaxed" style="color:var(--text-sec)">Labs pratiques en pentest web, réseau, forensics et CTF compétitifs.</p>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <h3 class="font-semibold text-sm mb-5 uppercase tracking-widest" style="color:var(--text-sec)">Certifications & Badges</h3>
+          <div class="flex flex-col gap-3">
+            <div class="cert-badge">
+              <span class="text-xl">🏆</span>
+              <div><p class="text-sm font-medium">TryHackMe — Top X%</p><p class="text-xs" style="color:var(--text-sec)">Rang actif sur la plateforme</p></div>
+            </div>
+            <div class="cert-badge">
+              <span class="text-xl">🎯</span>
+              <div><p class="text-sm font-medium">PortSwigger Web Security — Labs</p><p class="text-xs" style="color:var(--text-sec)">SQL Injection · XSS · CSRF · SSRF</p></div>
+            </div>
+            <div class="cert-badge">
+              <span class="text-xl">📜</span>
+              <div><p class="text-sm font-medium">Prochaine cible : eJPT / CEH</p><p class="text-xs" style="color:var(--text-sec)">En préparation</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expérience -->
+      <div class="reveal reveal-d2">
+        <h3 class="font-semibold text-sm mb-8 uppercase tracking-widest flex items-center gap-2" style="color:var(--text-sec)">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm" style="background:var(--accent-light);color:var(--accent)">💼</span>
+          Pratique & Expérience
+        </h3>
+        <div class="flex flex-col gap-8">
+          <div class="timeline-item relative pl-8">
+            <div class="timeline-dot"></div>
+            <div class="mono text-xs font-medium mb-1" style="color:var(--accent)">Continu</div>
+            <h4 class="font-semibold">Pentester — Freelance / Éthique</h4>
+            <p class="text-sm mb-2" style="color:var(--text-sec)">Projets personnels & environnements de lab</p>
+            <p class="text-sm leading-relaxed" style="color:var(--text-sec)">Tests d'intrusion web sur applications vulnérables (DVWA, Juice Shop, HackTheBox). Rédaction de rapports de vulnérabilités.</p>
+          </div>
+          <div class="timeline-item relative pl-8">
+            <div class="timeline-dot"></div>
+            <div class="mono text-xs font-medium mb-1" style="color:var(--accent)">Régulier</div>
+            <h4 class="font-semibold">CTF Compétiteur</h4>
+            <p class="text-sm mb-2" style="color:var(--text-sec)">HackTheBox · TryHackMe · PicoCTF</p>
+            <p class="text-sm leading-relaxed" style="color:var(--text-sec)">Participation active à des challenges de web, forensics, crypto et pwn. Writeups publiés sur GitHub.</p>
+          </div>
+          <div class="timeline-item relative pl-8">
+            <div class="timeline-dot"></div>
+            <div class="mono text-xs font-medium mb-1" style="color:var(--accent)">Dev</div>
+            <h4 class="font-semibold">Développeur Outils Sécurité</h4>
+            <p class="text-sm mb-2" style="color:var(--text-sec)">Projets open source personnels</p>
+            <p class="text-sm leading-relaxed" style="color:var(--text-sec)">Développement d'outils d'automatisation pentest en Python : scanners, fuzzing, reporting.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24" style="background:var(--bg-alt)">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <h2 class="section-title center text-3xl md:text-4xl">Travaillons ensemble</h2>
+      <p class="mt-4" style="color:var(--text-sec)">Besoin d'un pentest ? Un stage ? Une collaboration ? Je réponds sous 24h.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+      <div class="reveal reveal-d1 flex flex-col gap-5">
+        <div class="bg-white rounded-2xl p-6 border flex items-center gap-4" style="border-color:var(--border)">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--accent-light)">
+            <svg class="w-5 h-5" style="color:var(--accent)" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs mb-0.5" style="color:var(--text-sec)">Email</p>
+            <a href="mailto:Dalseny105@gmail.com" class="font-medium hover:underline" style="color:var(--text-main)">Dalseny105@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border flex items-center gap-4" style="border-color:var(--border)">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--accent-light)">
+            <svg class="w-5 h-5" style="color:var(--accent)" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs mb-0.5" style="color:var(--text-sec)">Localisation</p>
+            <p class="font-medium" style="color:var(--text-main)">Conakry, Guinée 🇬🇳</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border flex items-center gap-4" style="border-color:var(--border)">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--accent-light)">
+            <svg class="w-5 h-5" style="color:var(--accent)" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs mb-0.5" style="color:var(--text-sec)">Disponibilité</p>
+            <p class="font-medium" style="color:var(--text-main)">Stage & Missions freelance — Immédiate</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border" style="border-color:var(--border)">
+          <p class="text-sm font-medium mb-4">Profils & Réseaux</p>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="#" class="flex items-center justify-center gap-2 py-3 rounded-xl border hover:border-blue-400 transition-colors text-sm font-medium" style="border-color:var(--border);color:var(--text-sec)">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.3 24 17.799 24 12.5c0-6.63-5.37-12-12-12z"/></svg>GitHub
+            </a>
+            <a href="#" class="flex items-center justify-center gap-2 py-3 rounded-xl border hover:border-blue-400 transition-colors text-sm font-medium" style="border-color:var(--border);color:var(--text-sec)">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn
+            </a>
+            <a href="#" class="flex items-center justify-center gap-2 py-3 rounded-xl border hover:border-green-400 transition-colors text-sm font-medium" style="border-color:var(--border);color:var(--text-sec)">🟢 HackTheBox</a>
+            <a href="#" class="flex items-center justify-center gap-2 py-3 rounded-xl border hover:border-red-400 transition-colors text-sm font-medium" style="border-color:var(--border);color:var(--text-sec)">🔴 TryHackMe</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <form id="contact-form" class="bg-white rounded-3xl p-8 border" style="border-color:var(--border)" novalidate>
+          <h3 class="text-xl font-semibold mb-2" style="font-family:'DM Serif Display',serif">Envoyer un message</h3>
+          <p class="text-sm mb-6" style="color:var(--text-sec)">Pentest, stage, question technique — je lis tout.</p>
+
+          <div class="grid sm:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label class="block text-sm font-medium mb-2">Nom <span style="color:#EF4444">*</span></label>
+              <input type="text" id="f-name" placeholder="Votre nom" class="form-input" />
+              <p class="error-msg" id="err-name">Ce champ est obligatoire.</p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Email <span style="color:#EF4444">*</span></label>
+              <input type="email" id="f-email" placeholder="vous@exemple.com" class="form-input" />
+              <p class="error-msg" id="err-email">Email invalide.</p>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label class="block text-sm font-medium mb-2">Sujet <span style="color:#EF4444">*</span></label>
+            <select id="f-subject" class="form-input">
+              <option value="">Sélectionner un sujet…</option>
+              <option>Demande de pentest</option>
+              <option>Proposition de stage</option>
+              <option>Collaboration projet</option>
+              <option>Question technique</option>
+              <option>Autre</option>
+            </select>
+            <p class="error-msg" id="err-subject">Veuillez choisir un sujet.</p>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-sm font-medium mb-2">Message <span style="color:#EF4444">*</span></label>
+            <textarea id="f-message" rows="5" placeholder="Décrivez votre besoin ou votre projet…" class="form-input resize-none"></textarea>
+            <p class="error-msg" id="err-message">Message trop court (min. 10 caractères).</p>
+          </div>
+
+          <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl text-white font-medium text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity" style="background:var(--accent)">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            <span id="btn-text">Envoyer le message</span>
+          </button>
+
+          <div id="form-success" class="hidden mt-4 p-4 rounded-xl text-sm font-medium text-green-700" style="background:#DCFCE7">
+            ✅ Message envoyé ! Je vous répondrai dans les 24h.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 border-t" style="border-color:var(--border);background:var(--bg)">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div>
+      <p class="text-sm font-medium" style="color:var(--text-main)">Alseny DIALLO</p>
+      <p class="text-xs" style="color:var(--text-sec)">Pentester · Licence Informatique · Conakry 🇬🇳</p>
+    </div>
+    <p class="text-xs" style="color:var(--text-sec)">© 2025 — Conçu & codé avec ❤️ et beaucoup de Kali Linux</p>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="w-9 h-9 rounded-full border flex items-center justify-center hover:border-blue-400 transition-colors" style="border-color:var(--border);color:var(--text-sec)" aria-label="Retour en haut">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress-bar').style.width = (scrollTop / docH * 100) + '%';
+  });
+
+  // Navbar shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }));
+
+  // Reveal
+  const revealObs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Skill bars
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-item').forEach((item, i) => {
+          setTimeout(() => {
+            item.querySelector('.skill-bar-fill').style.width = item.dataset.level + '%';
+          }, i * 100 + 150);
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const skillSection = document.getElementById('skill-bars');
+  if (skillSection) skillObs.observe(skillSection);
+
+  // Typewriter
+  const words = ['une faille à la fois', 'vos systèmes', 'les vulnérabilités', 'la sécurité web'];
+  let wi = 0, ci = 0, del = false;
+  const tw = document.getElementById('typewriter');
+  function type() {
+    const cur = words[wi];
+    tw.textContent = del ? cur.substring(0, ci--) : cur.substring(0, ci++);
+    if (!del && ci === cur.length + 1) { del = true; setTimeout(type, 1800); return; }
+    if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
+    setTimeout(type, del ? 45 : 85);
+  }
+  type();
+
+  // Dark mode (persistant)
+  const darkToggle = document.getElementById('dark-toggle');
+  const iconMoon = document.getElementById('icon-moon');
+  const iconSun  = document.getElementById('icon-sun');
+
+  if (localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme:dark)').matches)) {
+    document.body.classList.add('dark');
+    iconMoon.classList.add('hidden');
+    iconSun.classList.remove('hidden');
+  }
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    iconMoon.classList.toggle('hidden', isDark);
+    iconSun.classList.toggle('hidden', !isDark);
+  });
+
+  // Form validation
+  function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+  function setError(fieldId, errId, show) {
+    document.getElementById(fieldId).classList.toggle('error', show);
+    document.getElementById(errId).style.display = show ? 'block' : 'none';
+  }
+
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name    = document.getElementById('f-name').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const subject = document.getElementById('f-subject').value;
+    const msg     = document.getElementById('f-message').value.trim();
+
+    setError('f-name',    'err-name',    !name);
+    setError('f-email',   'err-email',   !validateEmail(email));
+    setError('f-subject', 'err-subject', !subject);
+    setError('f-message', 'err-message', msg.length < 10);
+
+    if (!name || !validateEmail(email) || !subject || msg.length < 10) return;
+
+    const btn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    btn.disabled = true;
+    btnText.textContent = 'Envoi en cours…';
+    setTimeout(() => {
+      document.getElementById('contact-form').reset();
+      btn.disabled = false;
+      btnText.textContent = 'Envoyer le message';
+      const success = document.getElementById('form-success');
+      success.classList.remove('hidden');
+      setTimeout(() => success.classList.add('hidden'), 5000);
+    }, 1200);
+  });
+</script>
+</body>
+</html>
