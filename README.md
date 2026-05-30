@@ -28,8 +28,12 @@
 <img src="https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=white"/>
 </a>
 
-<a href="mailto:yourmail@example.com">
+<a href="mailto:dalseny105@gmail.com">
 <img src="https://img.shields.io/badge/Email-00C853?style=for-the-badge&logo=gmail&logoColor=white"/>
+</a>
+
+<a href="https://portefolio-six-gamma.vercel.app"> 
+<img src="https://img.shields.io/badge/Portfolio-00C896?style=for-the-badge&logo=firefox&logoColor=white"/> 
 </a>
 
 </p>
