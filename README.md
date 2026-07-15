@@ -32,7 +32,7 @@
 <img src="https://img.shields.io/badge/Email-00C853?style=for-the-badge&logo=gmail&logoColor=white"/>
 </a>
 
-<a href="https://portefolio-six-gamma.vercel.app"> 
+<a href="https://portefolio-eight-kappa.vercel.app/"> 
 <img src="https://img.shields.io/badge/Portfolio-00C896?style=for-the-badge&logo=firefox&logoColor=white"/> 
 </a>
 
